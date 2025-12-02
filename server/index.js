@@ -3,6 +3,8 @@ const cors = require('cors');
 require('dotenv').config();
 
 const booksRouter = require('./routes/books');
+const authRouter = require('./routes/auth');
+const usersRouter = require('./routes/users');
 
 const app = express();
 
@@ -14,6 +16,8 @@ app.get('/', (req, res) => {
 });
 
 app.use('/api/books', booksRouter);
+app.use('/api/auth', authRouter);
+app.use('/api/users', usersRouter);
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => {
